@@ -20,11 +20,15 @@ class ResPartner(models.Model):
 
 
     def write(self, vals):
-        res = super().write(vals)
-        for rec in self:
-            if vals.get('status') and vals.get('email', rec.email):
-                if vals.get('status') in ('dead', 'never_touch'):
-                    self.env['mail.blacklist'].sudo()._add(rec.email)
+        status = vals.get('status')
+        if status:
+            for rec in self:
+                email = vals.get('email', rec.email)
+                if not email:
+                    continue
+                blacklist = self.env['mail.blacklist'].sudo()
+                if status in ('dead', 'never_touch'):
+                    blacklist._add(email)
                 else:
-                    self.env['mail.blacklist'].sudo()._remove(rec.email)
-        return res
+                    blacklist._remove(email)
+        return super().write(vals)

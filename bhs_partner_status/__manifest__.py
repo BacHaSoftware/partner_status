@@ -1,7 +1,7 @@
 # -*- encoding: utf-8 -*-
 {
     'name': "Partner Lifecycle Automation",
-    'version': '19.0.1.0',
+    'version': '20.0.1.0.0',
     'summary': 'Partner Lifecycle Automation',
     'category': 'Mail',
     'description': """
