@@ -11,7 +11,8 @@
             </xpath>
             <xpath expr="//field[@name='email']" position="attributes">
 <!--                <attribute name="required">user_ids != []</attribute>-->
-                <attribute name="readonly">status in ['dead', 'never_touch']</attribute>
+                <!-- not on a new contact: a read-only value is not saved, so the typed address would be lost -->
+                <attribute name="readonly">id and status in ['dead', 'never_touch']</attribute>
             </xpath>
         </field>
     </record>

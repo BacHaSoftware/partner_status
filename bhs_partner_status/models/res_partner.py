@@ -19,6 +19,16 @@ class ResPartner(models.Model):
         string='Customer Status', default='active')
 
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        partners = super().create(vals_list)
+        blacklist = self.env['mail.blacklist'].sudo()
+        for partner in partners:
+            # other statuses never remove an address at creation: it may have been blacklisted by its owner
+            if partner.status in ('dead', 'never_touch') and partner.email_normalized:
+                blacklist._add(partner.email_normalized)
+        return partners
+
     def write(self, vals):
         status = vals.get('status')
         if status:
